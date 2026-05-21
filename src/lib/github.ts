@@ -43,6 +43,8 @@ export function validateGithubUsername(username: string) {
     return "";
 }
 
+const BASE_URL = process.env.NEXT_PUBLIC_GITHUB_API;
+
 async function fetchWithTimeout(url: string, timeout = 8000) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeout);
@@ -80,11 +82,11 @@ export async function getGithubProfile(username: string) {
     const cleanUsername = username.trim();
 
     const user = await fetchWithTimeout(
-        `${process.env.GITHUB_API_BASE_URL}/${cleanUsername}`
+        `${BASE_URL}/${cleanUsername}`
     );
 
     const repos = await fetchWithTimeout(
-        `${process.env.GITHUB_API_BASE_URL}/${cleanUsername}/repos?sort=updated&per_page=100`
+        `${BASE_URL}/${cleanUsername}/repos?sort=updated&per_page=100`
     );
 
     return {

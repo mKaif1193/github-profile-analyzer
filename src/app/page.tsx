@@ -12,6 +12,7 @@ export default function Home() {
   const [username, setUsername] = useState("");
   const [user, setUser] = useState<GitHubUser | null>(null);
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
+  
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [repoSearch, setRepoSearch] = useState("");
